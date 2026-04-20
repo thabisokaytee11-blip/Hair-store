@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tee&Samu Hair Salon - Where Style Meets Elegance</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Hair strands design -->
+            <path d="M15 5C15 5 10 15 10 25C10 35 15 45 25 45C35 45 40 35 40 25C40 15 35 5 25 5" stroke="#d4af37" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <!-- Highlight strand -->
+            <path d="M20 8C20 8 18 18 18 25C18 32 20 40 25 42" stroke="#f5d547" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <!-- Accent curves -->
+            <path d="M30 10C30 10 32 18 32 25" stroke="#d4af37" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.7"/>
+            <!-- Base circle -->
+            <circle cx="25" cy="45" r="3" fill="#d4af37"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <h1>Tee&Samu Hair Salon</h1>
+          <p class="tagline">Where Style Meets Elegance</p>
+        </div>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#" onclick="showPage('home')">Home</a></li>
+        <li><a href="#" onclick="showPage('shop')">Shop</a></li>
+        <li><a href="#" onclick="showPage('cart')">Cart <span id="cart-count" class="cart-badge">0</span></a></li>
+        <li><a href="#" onclick="showPage('account')">Account</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Home Page -->
+  <section id="home" class="page active">
+    <div class="hero">
+      <div class="hero-logo">
+        <svg width="100" height="100" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Hair strands design -->
+          <path d="M15 5C15 5 10 15 10 25C10 35 15 45 25 45C35 45 40 35 40 25C40 15 35 5 25 5" stroke="#d4af37" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <!-- Highlight strand -->
+          <path d="M20 8C20 8 18 18 18 25C18 32 20 40 25 42" stroke="#f5d547" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <!-- Accent curves -->
+          <path d="M30 10C30 10 32 18 32 25" stroke="#d4af37" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.7"/>
+          <!-- Base circle -->
+          <circle cx="25" cy="45" r="3" fill="#d4af37"/>
+        </svg>
+      </div>
+      <h2>Welcome to Tee&Samu Hair Salon</h2>
+      <p class="hero-tagline">Transform Your Look, Embrace Your Beauty</p>
+      <p class="hero-subtitle">Premium hair extensions and luxury hair care products</p>
+      <button onclick="showPage('shop')" class="btn btn-primary">Shop Now</button>
+    </div>
+    <div class="features">
+      <div class="feature-card">
+        <h3>✨ Premium Quality</h3>
+        <p>100% authentic human hair extensions curated for excellence</p>
+      </div>
+      <div class="feature-card">
+        <h3>🚚 Fast Delivery</h3>
+        <p>Swift and reliable shipping to your doorstep</p>
+      </div>
+      <div class="feature-card">
+        <h3>💬 Expert Support</h3>
+        <p>24/7 beauty consultation and customer care</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shop Page -->
+  <section id="shop" class="page">
+    <div class="shop-container">
+      <h2>Our Products</h2>
+      <div class="filters">
+        <input type="text" id="search" placeholder="Search products..." onkeyup="filterProducts()">
+        <select id="category-filter" onchange="filterProducts()">
+          <option value="">All Categories</option>
+          <option value="extensions">Hair Extensions</option>
+          <option value="serum">Serums</option>
+          <option value="treatment">Treatments</option>
+          <option value="accessories">Accessories</option>
+          <option value="tools">Tools</option>
+          <option value="shampoo">Shampoo</option>
+        </select>
+      </div>
+      <div id="products-grid" class="products-grid"></div>
+    </div>
+  </section>
+
+  <!-- Cart Page -->
+  <section id="cart" class="page">
+    <div class="cart-container">
+      <h2>Shopping Cart</h2>
+      <table class="cart-table">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Total</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="cart-items"></tbody>
+      </table>
+      <div class="cart-summary">
+        <h3>Cart Summary</h3>
+        <p>Subtotal: <span id="subtotal">R0.00</span></p>
+        <p>Tax (10%): <span id="tax">R0.00</span></p>
+        <p class="total">Total: <span id="total">R0.00</span></p>
+        <button onclick="checkout()" class="btn btn-success">Proceed to Checkout</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Account Page -->
+  <section id="account" class="page">
+    <div class="account-container">
+      <div id="login-form">
+        <h2>Login</h2>
+        <form onsubmit="login(event)">
+          <input type="email" id="login-email" placeholder="Email" required>
+          <input type="password" id="login-password" placeholder="Password" required>
+          <button type="submit" class="btn btn-primary">Login</button>
+        </form>
+        <p>Don't have an account? <a href="#" onclick="toggleAuthForm()">Register</a></p>
+      </div>
+
+      <div id="register-form" style="display:none;">
+        <h2>Register</h2>
+        <form onsubmit="register(event)">
+          <input type="text" id="register-username" placeholder="Username" required>
+          <input type="email" id="register-email" placeholder="Email" required>
+          <input type="password" id="register-password" placeholder="Password" required>
+          <button type="submit" class="btn btn-primary">Register</button>
+        </form>
+        <p>Already have an account? <a href="#" onclick="toggleAuthForm()">Login</a></p>
+      </div>
+
+      <div id="user-info" style="display:none;">
+        <h2>Welcome, <span id="username"></span></h2>
+        
+        <div class="account-tabs">
+          <button onclick="switchAccountTab('orders')" class="tab-btn active">My Orders</button>
+          <button onclick="switchAccountTab('tracking')" class="tab-btn">Order Tracking</button>
+          <button onclick="switchAccountTab('reviews')" class="tab-btn">My Reviews</button>
+        </div>
+
+        <div id="orders-tab" class="tab-content active">
+          <h3>Order History</h3>
+          <div id="orders-list"></div>
+        </div>
+
+        <div id="tracking-tab" class="tab-content" style="display:none;">
+          <h3>Track Your Orders</h3>
+          <div id="tracking-list"></div>
+        </div>
+
+        <div id="reviews-tab" class="tab-content" style="display:none;">
+          <h3>My Reviews</h3>
+          <div id="reviews-list"></div>
+        </div>
+
+        <!-- Admin Dashboard Section -->
+        <div id="admin-section" style="display:none; margin-top:3rem; padding-top:2rem; border-top:2px solid #ddd;">
+          <h2>📊 Admin Dashboard</h2>
+          <div class="admin-stats">
+            <div class="stat-card">
+              <h3 id="total-orders">0</h3>
+              <p>Total Orders</p>
+            </div>
+            <div class="stat-card">
+              <h3 id="pending-orders">0</h3>
+              <p>Pending Orders</p>
+            </div>
+            <div class="stat-card">
+              <h3 id="confirmed-orders">0</h3>
+              <p>Confirmed Orders</p>
+            </div>
+            <div class="stat-card">
+              <h3 id="total-revenue">R0.00</h3>
+              <p>Total Revenue</p>
+            </div>
+          </div>
+
+          <div class="orders-management">
+            <h3>All Orders</h3>
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer</th>
+                  <th>Email</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                  <th>Date</th>
+                  <th>Items</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-orders-list"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <button onclick="logout()" class="btn btn-secondary">Logout</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Admin Dashboard -->
+  <!-- Checkout Page -->
+  <section id="checkout" class="page">
+    <div class="checkout-container">
+      <h2>Checkout</h2>
+      <form onsubmit="placeOrder(event)" id="checkout-form">
+        <h3>Shipping Information</h3>
+        <input type="text" placeholder="Full Name" required>
+        <input type="email" placeholder="Email" required>
+        <input type="text" placeholder="Address" required>
+        <input type="text" placeholder="City" required>
+        <input type="text" placeholder="Zip Code" required>
+
+        <h3>Payment Information</h3>
+        <input type="text" placeholder="Card Number" required>
+        <input type="text" placeholder="Expiry Date (MM/YY)" required>
+        <input type="text" placeholder="CVV" required>
+
+        <div class="checkout-summary">
+          <h3>Order Summary</h3>
+          <p>Total: <span id="checkout-total">R0.00</span></p>
+          <button type="submit" class="btn btn-success">Place Order</button>
+          <button type="button" onclick="showPage('cart')" class="btn btn-secondary">Back to Cart</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Product Details Modal -->
+  <div id="product-modal" class="modal" style="display:none;">
+    <div class="modal-content">
+      <span class="close" onclick="closeProductModal()">&times;</span>
+      <div class="product-details-container">
+        <div class="product-detail-image">
+          <img id="detail-image" src="" alt="">
+        </div>
+        <div class="product-detail-info">
+          <h2 id="detail-name"></h2>
+          <p id="detail-description"></p>
+          <div class="detail-price">Price: R<span id="detail-price"></span></div>
+          <div class="detail-stock">Stock: <span id="detail-stock"></span></div>
+          <button onclick="addToCartFromDetail()" class="btn btn-primary">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="reviews-section">
+        <h3>Reviews & Ratings</h3>
+        <div class="rating-summary">
+          <div id="rating-average" class="rating-average">★★★★★ 0 Reviews</div>
+        </div>
+
+        <div id="reviews-container"></div>
+
+        <div id="add-review-form" style="display:none;">
+          <h4>Add Your Review</h4>
+          <div class="review-form">
+            <div class="rating-input">
+              <label>Rating:</label>
+              <div class="stars">
+                <span class="star" onclick="setRating(1)">★</span>
+                <span class="star" onclick="setRating(2)">★</span>
+                <span class="star" onclick="setRating(3)">★</span>
+                <span class="star" onclick="setRating(4)">★</span>
+                <span class="star" onclick="setRating(5)">★</span>
+              </div>
+              <span id="rating-value">0</span>/5
+            </div>
+            <textarea id="review-comment" placeholder="Share your thoughts about this product..."></textarea>
+            <button onclick="submitReview()" class="btn btn-primary">Submit Review</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 Tee&Samu Hair Salon. All rights reserved.</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
